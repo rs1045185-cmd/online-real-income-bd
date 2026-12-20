@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12834b"><meta name="description" content="Online Real Income BD demo app">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Online Real Income BD</title>
+<style>
+:root{--green:#12834b;--dark:#075b34;--bg:#f3f8f4;--ink:#173326;--muted:#64766b;--line:#e1ebe4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--dark),#1aa45e);color:#fff;padding:22px 18px 28px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800}.tag{font-size:12px;opacity:.85}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.balance{margin-top:-12px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px #12331b12}
+.small{color:var(--muted);font-size:13px}.amount{font-size:32px;font-weight:800;color:var(--dark);margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.card h3{margin:0 0 7px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.section{display:none}.section.active{display:block}.section-title{font-size:19px;margin:20px 2px 12px}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+button{border:0;background:var(--green);color:white;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:#e7f4eb;color:var(--dark)}button:disabled{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#63756a;padding:8px 10px;font-size:12px}nav button.active{color:var(--green);background:#eaf6ee}
+input,select{width:100%;padding:12px;border:1px solid #d8e5db;border-radius:10px;margin:6px 0 12px;font:inherit;background:white}
+label{font-size:13px;font-weight:700}.notice{background:#fff8e8;border:1px solid #f1dfb1;color:#72551a;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">🌿 Online Real Income BD</div><div class="tag">কাজ করুন • শিখুন • আয় ট্র্যাক করুন</div></div><div style="font-size:12px">বাংলা</div></div></header>
+<main>
+<div class="balance"><div class="small">আপনার ডেমো ব্যালান্স</div><div class="amount" id="balance">৳ 0.00</div><div class="small">এটি পরীক্ষামূলক ব্যালান্স; বাস্তব টাকা নয়।</div></div>
+<div class="grid">
+<div class="card"><div class="small">আজকের টাস্ক</div><h3 id="taskCount">৩টি</h3><p>নতুন কাজ দেখুন</p></div>
+<div class="card"><div class="small">রেফারেল পুরস্কার</div><h3>৳ ৫০ + ৳ ৫০</h3><p>যোগ্যতা যাচাইয়ের পর</p></div>
+<div class="card"><div class="small">অ্যাকাউন্ট</div><h3>ডেমো সদস্য</h3><p>প্রাথমিক প্রিভিউ</p></div>
+</div>
+<section id="home" class="section active"><h2 class="section-title">স্বাগতম!</h2><div class="card"><h3>আজ থেকেই শুরু করুন</h3><p>টাস্ক সম্পন্ন করে আপনার পরীক্ষামূলক অগ্রগতি এখানে দেখুন। পরে নিরাপদ সার্ভার ও যাচাইকৃত পেমেন্ট যুক্ত করতে হবে।</p></div><div class="notice">ডেমো সংস্করণ: এখানে লগইন, সার্ভার-ভিত্তিক হিসাব বা বাস্তব পেমেন্ট চালু নেই।</div></section>
+<section id="tasks" class="section"><h2 class="section-title">উপলব্ধ টাস্ক</h2>
+<div class="card task"><div><h3>প্রোফাইল সম্পূর্ণ করুন</h3><p>ডেমো টাস্ক • পুরস্কার ৳ ৫</p></div><button onclick="completeTask(this,5)">সম্পন্ন</button></div>
+<div class="card task"><div><h3>দৈনিক অ্যাপ ভিজিট</h3><p>ডেমো টাস্ক • পুরস্কার ৳ ২</p></div><button onclick="completeTask(this,2)">সম্পন্ন</button></div>
+<div class="card task"><div><h3>নিয়মাবলি পড়ুন</h3><p>ডেমো টাস্ক • পুরস্কার ৳ ৩</p></div><button onclick="completeTask(this,3)">সম্পন্ন</button></div>
+</section>
+<section id="wallet" class="section"><h2 class="section-title">ওয়ালেট</h2><div class="card"><div class="small">ডেমো ব্যালান্স</div><div class="amount" id="walletBalance">৳ 0.00</div><label>পেমেন্ট মাধ্যম</label><select id="method"><option>bKash</option><option>Nagad</option></select><label>আপনার নম্বর</label><input id="number" placeholder="01XXXXXXXXX" inputmode="tel"><label>উত্তোলনের পরিমাণ (৳)</label><input id="withdrawAmount" type="number" min="1" placeholder="যেমন ৫০"><button onclick="requestWithdraw()">উত্তোলনের অনুরোধ</button><p class="small" id="withdrawMsg"></p></div><div class="notice">বাস্তব উত্তোলন এখনো চালু নয়। এই ফর্ম শুধু ডেমো অনুরোধ দেখায়।</div></section>
+<section id="profile" class="section"><h2 class="section-title">প্রোফাইল ও রেফারেল</h2><div class="card"><h3>Md Ripon Islam Rony</h3><p>অ্যাডমিন যোগাযোগ</p><p>rs1045185@gmail.com</p><p>01330506047</p><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><label>আপনার রেফারেল কোড</label><input id="refcode" value="ORIBD-DEMO50" readonly><button class="secondary" onclick="copyCode()">কোড কপি করুন</button><p class="small" id="copyMsg"></p><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><button onclick="openAdmin()">এডমিন প্যানেল</button><p class="small">শুধু ডেমো প্রিভিউ; নিরাপদ অ্যাডমিন লগইন এখনো যুক্ত হয়নি।</p></div></section>
+
+<section id="admin" class="section"><h2 class="section-title">এডমিন প্যানেল</h2>
+<div class="notice">এটি শুধু UI ডেমো। কোনো বাস্তব সদস্য, পেমেন্ট বা সার্ভার ডেটা এখানে পরিচালিত হচ্ছে না। প্রকাশের আগে নিরাপদ অ্যাডমিন লগইন ও ব্যাকএন্ড প্রয়োজন।</div>
+<div class="grid">
+<div class="card"><div class="small">মোট সদস্য</div><h3>০</h3><p>ডেমো পরিসংখ্যান</p></div>
+<div class="card"><div class="small">চলমান টাস্ক</div><h3>৩</h3><p>নমুনা টাস্ক</p></div>
+<div class="card"><div class="small">উত্তোলন অনুরোধ</div><h3>০</h3><p>কোনো বাস্তব অনুরোধ নেই</p></div>
+</div>
+<div class="card" style="margin-bottom:12px"><h3>টাস্ক ব্যবস্থাপনা</h3><label>নতুন টাস্কের নাম</label><input id="newTaskName" placeholder="যেমন: দৈনিক কুইজ"><label>পুরস্কার (৳)</label><input id="newTaskReward" type="number" min="0" placeholder="যেমন: ৫"><button onclick="addDemoTask()">ডেমো টাস্ক যোগ করুন</button><div id="adminTaskList" class="small" style="margin-top:12px">বর্তমান নমুনা: প্রোফাইল সম্পূর্ণ করুন, দৈনিক অ্যাপ ভিজিট, নিয়মাবলি পড়ুন</div></div>
+<div class="card" style="margin-bottom:12px"><h3>রেফারেল বোনাস সেটিংস</h3><label>আমন্ত্রণকারীর বোনাস (৳)</label><input type="number" value="50" min="0"><label>নতুন সদস্যের বোনাস (৳)</label><input type="number" value="50" min="0"><button class="secondary" onclick="alert('ডেমোতে সেটিংস সংরক্ষণ হয় না।')">সেটিংস সংরক্ষণ</button></div>
+<div class="card"><h3>উত্তোলন অনুরোধ</h3><p>এখনো কোনো বাস্তব অনুরোধ নেই। bKash/Nagad পেমেন্ট অনুমোদন এখানে চালু নয়।</p><button class="secondary" onclick="alert('ডেমো: অনুমোদনের জন্য কোনো বাস্তব অনুরোধ নেই।')">অনুরোধ দেখুন</button></div>
+</section>
+<footer>Online Real Income BD • প্রাথমিক ডেমো সংস্করণ</footer>
+</main>
+<nav><button class="active" onclick="show('home',this)">🏠<br>হোম</button><button onclick="show('tasks',this)">📋<br>টাস্ক</button><button onclick="show('wallet',this)">👛<br>ওয়ালেট</button><button onclick="show('profile',this)">👤<br>প্রোফাইল</button></nav>
+<script>
+let balance=0;
+function show(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}\nfunction openAdmin(){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById('admin').classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'))}\nfunction addDemoTask(){let n=document.getElementById('newTaskName').value.trim(),r=Number(document.getElementById('newTaskReward').value);if(!n||!Number.isFinite(r)||r<0){alert('টাস্কের নাম ও সঠিক পুরস্কার লিখুন।');return}let list=document.getElementById('adminTaskList');list.textContent += ' • '+n+' (৳ '+r+')';document.getElementById('newTaskName').value='';document.getElementById('newTaskReward').value='';}
+function render(){document.getElementById('balance').textContent='৳ '+balance.toFixed(2);document.getElementById('walletBalance').textContent='৳ '+balance.toFixed(2)}
+function completeTask(btn,amount){if(btn.disabled)return;balance+=amount;btn.textContent='হয়েছে ✓';btn.disabled=true;render();alert('ডেমো টাস্ক সম্পন্ন। ৳ '+amount+' যোগ হয়েছে (বাস্তব টাকা নয়)।')}
+function requestWithdraw(){let n=document.getElementById('number').value.trim(),a=Number(document.getElementById('withdrawAmount').value),m=document.getElementById('withdrawMsg');if(!/^01\d{9}$/.test(n)){m.textContent='সঠিক ১১ সংখ্যার বাংলাদেশি নম্বর লিখুন।';return}if(!Number.isFinite(a)||a<=0||a>balance){m.textContent='পরিমাণ সঠিক নয় অথবা ডেমো ব্যালান্স অপর্যাপ্ত।';return}m.textContent='ডেমো অনুরোধ তৈরি হয়েছে; কোনো পেমেন্ট পাঠানো হয়নি।';}
+function copyCode(){let t=document.getElementById('refcode');t.select();try{document.execCommand('copy');document.getElementById('copyMsg').textContent='কপি হয়েছে।'}catch(e){document.getElementById('copyMsg').textContent='কোড: ORIBD-DEMO50'}}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
